@@ -1,0 +1,65 @@
+Prerequisites for Running the Project
+
+********** Required Software & Versions *************
+
+Node.js – Version 14.x or above
+Install from: https://nodejs.org/
+Used for running both frontend and backend.
+
+npm – Comes with Node.js
+Used for installing packages and starting scripts.
+
+MongoDB Community Edition – Version 5.0 or above
+Install from: https://www.mongodb.com/try/download/community
+Used as the project’s primary database.
+
+Visual Studio Code (or any preferred IDE)
+Install from: https://code.visualstudio.com/
+
+Git (optional) – For cloning and version control
+Install from: https://git-scm.com/
+
+
+************* Required Packages (Backend) **************
+
+These will be installed automatically via npm install, but should be mentioned:
+express
+mongoose
+cors
+dotenv
+nodemon (optional for auto-restart)
+
+************* Frontend Packages (React App) *************
+
+Installed via npm install inside the frontend directory:
+react
+react-dom
+react-router-dom
+axios
+
+
+****************** OS Dependencies *************************
+
+Works on Windows 10/11, macOS, and most Linux distributions
+Ensure MongoDB bin path is added to your Environment Variables (for mongod to run from terminal)
+
+
+****************** Additional Setup ************************
+
+Must have a stable internet connection to install dependencies.
+Ensure MongoDB service is running using: Mongod (Command)
+
+
+*************** Browser Recommendations *********************
+
+Recommended: Google Chrome (latest version)
+Others supported: Firefox, Edge
+
+
+
+
+
+
+
+
+

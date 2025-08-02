@@ -1,0 +1,11 @@
+.app-footer {
+    background-color: var(--olive-green);
+    padding: 10px;
+    color: white;
+    text-align: center;
+  }
+  
+  .footer-content {
+    max-width: 100%;
+    margin: 0 auto;
+  }

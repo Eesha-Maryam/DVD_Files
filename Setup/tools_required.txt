@@ -1,0 +1,85 @@
+==============================
+     TOOLS & DEPENDENCIES
+    Project: Recite Right
+==============================
+
+🔧 GENERAL TOOLS
+--------------------------------------
+- Git (version control)
+- VS Code (or any preferred IDE)
+- Postman (for testing APIs)
+- MongoDB Compass (for local DB visualization)
+
+🖥️ FRONTEND (React + Vite)
+--------------------------------------
+- Node.js (v18.x recommended)
+- npm (comes with Node)
+- React.js
+- Vite (bundler)
+- Tailwind CSS
+- React Router
+- Axios (HTTP client)
+- React Icons
+- dotenv
+
+📁 FRONTEND DEV COMMANDS
+--------------------------------------
+- npm install
+- npm run dev
+- npm run build (for production)
+
+🛠️ BACKEND (Node.js + Express)
+--------------------------------------
+- Node.js (v18.x recommended)
+- npm
+- Express.js
+- Mongoose (MongoDB ODM)
+- Cors
+- dotenv
+- bcryptjs
+- jsonwebtoken
+- nodemon (for dev)
+- multer (for file uploads, if used)
+
+📁 BACKEND DEV COMMANDS
+--------------------------------------
+- npm install
+- npm run dev
+
+🤖 MACHINE LEARNING MODEL
+--------------------------------------
+- Python 3.10+
+- FastAPI (for serving the ML model)
+- Uvicorn (ASGI server)
+- numpy
+- pandas
+- scikit-learn (or other ML libraries used)
+- joblib or pickle (for model serialization)
+- pydantic (for request/response validation)
+
+📁 MODEL SERVER COMMANDS
+--------------------------------------
+- pip install -r requirements.txt
+- uvicorn main:app --reload --port 8000
+
+🧠 NOTE:
+- The ML model should be placed in the backend or separate `model_api` folder.
+- Ensure the model file (e.g., `model.pkl` or `model.joblib`) is correctly loaded in the FastAPI route.
+- Frontend or backend must call the ML API endpoint (e.g., `http://localhost:8000/predict`).
+
+🗄️ DATABASE
+--------------------------------------
+- MongoDB (local or Atlas cloud)
+
+🌐 ENVIRONMENT VARIABLES (.env)
+--------------------------------------
+- FRONTEND: REACT_APP_BASE_URL=http://localhost:5000
+- BACKEND: PORT=5000, MONGODB_URI, JWT_SECRET, etc.
+
+==============================
+NOTES:
+- Ensure compatible Node.js version is installed.
+- All dependencies are listed in package.json files.
+- Use `.env.example` as a reference for required environment variables.
+
+==============================

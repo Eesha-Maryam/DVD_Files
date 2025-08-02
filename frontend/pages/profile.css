@@ -1,0 +1,439 @@
+/* ========== GLOBAL STYLES & VARIABLES ========== */
+:root {
+  --olive-green: #97B469;       /* Primary brand color */
+  --dark-olive: #7d994e;        /* Darker olive variant */
+  --light-gray: #f3f4f6;        /* Light background color */
+  --medium-gray: #e5e7eb;       /* Border/divider color */
+  --dark-gray: #374151;         /* Secondary text color */
+  --darker-gray: #111827;       /* Primary text color */
+  --error-red: #b91c1c;         /* Error message color */
+  --success-green: #166534;     /* Success message color */
+  --blue-accent: #60a5fa;       /* Focus/highlight color */
+}
+
+/* ========== BASE PAGE STYLES ========== */
+.user-profile-page {
+  background-color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;           /* Full viewport height */
+  padding: 0;
+  margin: 0;
+  overflow-y: hidden;          /* Prevent vertical scrolling */
+  color: var(--darker-gray);   /* Primary text color */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth theme transition */
+}
+
+/* Main content container */
+.user-profile-container {
+  max-width: 960px;            /* Responsive max width */
+  margin: 4rem auto 2rem;      /* Centered with top/bottom margin */
+  padding: 0 1rem;             /* Horizontal padding */
+}
+
+/* ========== ALERT MESSAGES ========== */
+.alert {
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;   /* Smooth transition for state changes */
+}
+
+/* Error alert styling */
+.alert-error {
+  background-color: #fee2e2;
+  color: var(--error-red);
+  border: 1px solid #fca5a5;
+}
+
+/* Success alert styling */
+.alert-success {
+  background-color: #dcfce7;
+  color: var(--success-green);
+  border: 1px solid #86efac;
+}
+
+/* Alert close button */
+.alert-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: inherit;             /* Inherits text color from parent */
+}
+
+/* ========== PROFILE CARD ========== */
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px var(--olive-green); /* Green tinted shadow */
+  padding: 1.5rem;
+  overflow: hidden;
+  margin-top: 6rem;           /* Space for header */
+  transition: all 0.3s ease;  /* Smooth transition for theme changes */
+}
+
+/* Profile header section */
+.profile-header {
+  border-bottom: 1px solid var(--medium-gray);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.3s ease;
+}
+
+.profile-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--darker-gray);
+  transition: color 0.3s ease;
+}
+
+/* ========== PROFILE CONTENT LAYOUT ========== */
+.profile-content {
+  display: flex;
+  flex-wrap: wrap;            /* Responsive wrapping */
+  gap: 2rem;                  /* Space between sections */
+  align-items: flex-start;    /* Align items to top */
+}
+
+/* Avatar section styles */
+.avatar-section {
+  flex: 1;                    /* Flexible width */
+  max-width: 100%;            /* Responsive constraint */
+  text-align: center;
+}
+
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.user-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;         /* Circular avatar */
+  object-fit: cover;          /* Maintain aspect ratio */
+  border: 4px solid var(--medium-gray);
+  background-color: var(--light-gray);
+  transition: all 0.3s ease;  /* Smooth hover effects */
+}
+
+.user-avatar:hover {
+  transform: scale(1.02);     /* Slight zoom on hover */
+}
+
+/* Avatar control buttons */
+.avatar-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;                /* Space between buttons */
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+/* Action buttons container */
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem;
+  gap: 1rem;                  /* Space between buttons */
+}
+
+/* ========== INFORMATION SECTION ========== */
+.info-section {
+  flex: 2;                    /* Takes twice the space of avatar section */
+  min-width: 320px;           /* Minimum width before wrapping */
+}
+
+/* Form group container */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;                /* Space between form rows */
+}
+
+/* Form row layout */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;            /* Responsive wrapping */
+  gap: 1rem;                  /* Space between fields */
+}
+
+/* Individual form field */
+.form-field {
+  flex: 1;                    /* Flexible width */
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;           /* Minimum width before wrapping */
+}
+
+/* Form labels */
+.form-field label {
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--dark-gray);
+  transition: color 0.3s ease;
+}
+
+/* Form inputs */
+.form-field input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  color: var(--darker-gray);
+  transition: all 0.3s ease;  /* Smooth focus effects */
+}
+
+/* Input focus state */
+.form-field input:focus {
+  outline: none;
+  border-color: var(--blue-accent);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.3);
+}
+
+/* Editable input state */
+.form-field input.editable {
+  background-color: white;
+  border-color: #9ca3af;
+}
+
+/* Read-only input state */
+.form-field input:read-only {
+  background-color: var(--light-gray);
+  cursor: not-allowed;
+}
+
+/* ========== BUTTON STYLES ========== */
+.btn {
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;  /* Smooth hover effects */
+  font-size: 0.95rem;
+}
+
+/* Primary button (main actions) */
+.btn-primary {
+  background-color: var(--olive-green);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--dark-olive);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background-color: #6b7280;
+  color: white;
+  border: 2px solid #6b7280;
+}
+
+.btn-secondary:hover {
+  background-color: #4b5563;
+}
+
+/* Outline button (secondary actions) */
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  color: var(--dark-gray);
+}
+
+.btn-outline:hover {
+  background-color: var(--light-gray);
+}
+
+/* Warning button (logout) */
+.btn-warning {
+  background-color: #4d4d4d;
+  color: white;
+}
+
+.btn-warning:hover {
+  background-color: #3d3d3d;
+}
+
+/* Danger button (delete) */
+.btn-danger {
+  background-color: #ef4444;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+/* Action button sizing */
+.action-btn .btn {
+  width: 240px;               /* Fixed width for consistency */
+  text-align: center;
+}
+
+/* ========== LOADING STATE ========== */
+.loading-spinner {
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.5rem;
+  color: #6b7280;
+}
+
+/* ========== DIALOG MODALS ========== */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;              /* Ensure it appears above other content */
+}
+
+.dialog-box {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.dialog-box h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.dialog-box p {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ========== DARK MODE OVERRIDES ========== */
+.dark-mode .user-profile-page {
+  background-color: #121212;
+  color: #e5e7eb;
+}
+
+.dark-mode .profile-card {
+  background-color: #1f1f1f;
+  box-shadow: 0 6px 24px rgba(151, 180, 105, 0.2);
+  border: 2px solid var(--olive-green);
+}
+
+.dark-mode .profile-header {
+  border-bottom-color: #444;
+}
+
+.dark-mode .profile-header h2 {
+  color: #e5e7eb;
+}
+
+.dark-mode .form-field label {
+  color: #d1d5db;
+}
+
+.dark-mode .form-field input {
+  background-color: #2a2a2a;
+  color: #e5e7eb;
+  border-color: #444;
+}
+
+.dark-mode .form-field input:focus {
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+}
+
+.dark-mode .form-field input.editable {
+  background-color: #2a2a2a;
+  border-color: #666;
+}
+
+.dark-mode .form-field input:read-only {
+  background-color: #2c2c2c;
+}
+
+.dark-mode .user-avatar {
+  border-color: #444;
+}
+
+.dark-mode .btn-secondary {
+  background-color: #4b5563;
+  color: #e5e7eb;
+  border-color: #4b5563;
+}
+
+.dark-mode .btn-outline {
+  border-color: #666;
+  color: #e5e7eb;
+}
+
+.dark-mode .btn-outline:hover {
+  background-color: #333;
+}
+
+.dark-mode .alert-error {
+  background-color: #3a1c1c;
+  color: #fca5a5;
+  border-color: #5e2e2e;
+}
+
+.dark-mode .alert-success {
+  background-color: #1c3a2a;
+  color: #86efac;
+  border-color: #2e5e45;
+}
+
+.dark-mode .dialog-box {
+  background-color: #222;
+  color: #eee;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .loading-spinner {
+  color: #9ca3af;
+}
+
+/* ========== DIALOG TYPE VARIATIONS ========== */
+.success-dialog h3 {
+  color: var(--success-green);
+}
+
+.dark-mode .success-dialog h3 {
+  color: #86efac;
+}
+
+.warning-dialog h3 {
+  color: #9c5411;
+}
+
+.dark-mode .warning-dialog h3 {
+  color: #fbbf24;
+}
+
+.danger-dialog h3 {
+  color: var(--error-red);
+}
+
+.dark-mode .danger-dialog h3 {
+  color: #fca5a5;
+}
